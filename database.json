@@ -1,1 +1,1 @@
-{"/":{"content":[{"type":"HeadingBlock","props":{"title":"Edit this page by adding /edit to the end of the URL","id":"HeadingBlock-1694032984497"}}],"root":{"props": {"title":""}}}}
+{"/":{"root":{"props":{"title":"Home","description":"Página inicial do teste","updatedAt":"2025-09-02T10:31:13.019Z","path":"/","createdAt":"2025-09-02T10:31:13.019Z"}},"content":[{"type":"Text","props":{"text":"Teste 123","align":"left","id":"Text-67c6d538-42b8-4727-86c4-79968ae5faf9"}}],"zones":{}},"/mypage":{"root":{"props":{}},"content":[],"zones":{}}}

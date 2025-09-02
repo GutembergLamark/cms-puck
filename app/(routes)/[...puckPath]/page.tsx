@@ -13,7 +13,7 @@
 import { Client } from "./client";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getPage } from "../../lib/get-page";
+import { getPage } from "../../../utils/lib/get-page";
 
 export async function generateMetadata({
   params,
@@ -23,8 +23,11 @@ export async function generateMetadata({
   const { puckPath = [] } = await params;
   const path = `/${puckPath.join("/")}`;
 
+  const page = getPage(path);
+
   return {
-    title: getPage(path)?.root.props?.title,
+    title: page?.root.props?.title,
+    description: page?.root.props?.description,
   };
 }
 

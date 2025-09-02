@@ -1,9 +1,10 @@
 import { revalidatePath } from "next/cache";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 
-export async function POST(request: Request) {
-  const payload = await request.json();
+export async function DELETE(request: NextRequest) {
+  const searchParams = request.nextUrl.searchParams;
+  const path = searchParams.get("path");
 
   const existingData = JSON.parse(
     fs.existsSync("database.json")
@@ -11,15 +12,15 @@ export async function POST(request: Request) {
       : "{}"
   );
 
+  delete existingData[path];
+
   const updatedData = {
     ...existingData,
-    [payload.path]: payload.data,
   };
 
   fs.writeFileSync("database.json", JSON.stringify(updatedData));
 
-  // Purge Next.js cache
-  revalidatePath(payload.path);
+  revalidatePath(path);
 
   return NextResponse.json({ status: "ok" });
 }
